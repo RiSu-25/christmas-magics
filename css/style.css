@@ -1,0 +1,602 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  height: 100vh;
+ background: linear-gradient(#011526, #024384);
+  overflow: hidden;
+  color: white;
+}
+
+
+/* ===== START PAGE ===== */
+
+.start-container {
+  position: relative;
+  z-index: 2;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.title {
+  font-size: 3rem;
+  animation: glow 2s infinite alternate;
+}
+
+.subtitle {
+  margin-top: 15px;
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+/* ===== Button code ====  */
+.magic-btn {
+  margin-top: 40px;
+  padding: 15px 40px;
+  font-size: 1.3rem;
+  border: none;
+  border-radius: 30px;
+  background: crimson;
+  color: white;
+  cursor: pointer;
+  animation: pulse 1.5s infinite;
+  z-index: 5;
+}
+
+.magic-btn:hover {
+  background: gold;
+  color: black;
+}
+
+/* ===== SANTA PAGE ===== */
+
+.top-message {
+  position: fixed;
+  top: 20px;
+  width: 100%;
+  text-align: center;
+  font-size: 1.3rem;
+  z-index: 5;
+  text-shadow: 0 0 10px white;
+}
+
+.sleigh {
+  position: absolute;
+  top: 120px;
+  left: -300px;
+  width: 280px;
+  animation: santaFly 12s linear infinite;
+  z-index: 3;
+  color: white;
+}
+
+.snowman {
+  position: fixed;
+  bottom: 60px;
+  left: 200px;
+  width: 220px;
+  animation: wave 2s infinite ease-in-out;
+  transform-origin: bottom center;
+  z-index: 5;
+}
+
+.christmas-tree {
+  position: fixed;
+  bottom: 40px;
+  left: 45%; 
+  width: 300px; 
+  transform-origin: bottom center;
+  z-index: 5; 
+}
+
+
+/* ===== FALLING GIFTS (NEW) ===== */
+
+#gift-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.gift {
+  position: absolute;
+  width: 40px;
+  animation: fallDown 1.6s ease-in forwards;
+  z-index: 5;
+}
+
+/* ===== GIFTS FALL & LAND ===== */
+
+#gift-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.gift {
+  position: absolute;
+  width: 38px;
+  animation: giftFall 1.4s ease-in forwards;
+}
+
+/* Landed state */
+.gift.landed {
+  animation: none;
+  top: auto;
+  bottom: 95px; /* snow-ground ke upar */
+}
+
+/* ONLY STRAIGHT FALL */
+@keyframes giftFall {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(var(--fall-distance));
+    opacity: 1;
+  }
+}
+
+/* hoho text css  */
+#hohoText {
+  position: absolute; /* changed from fixed so it moves with Santa */
+  font-size: 16px; /* slightly smaller font */
+  font-weight: 600;
+  font-family: 'Comic Sans MS', 'Segoe UI', cursive;
+  color: #ffd700;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.5); /* bubble effect */
+  text-align: center;
+
+  text-shadow:
+    0 0 5px #fff,
+    0 0 10px gold;
+
+  opacity: 0;
+  transform: scale(0.5);
+  pointer-events: none;
+  z-index: 6;
+  white-space: nowrap;
+}
+
+/* animation when santa laughs */
+.hoho-show {
+  animation: hohoPop 1.2s ease forwards;
+}
+
+@keyframes hohoPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) translateY(10px);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) translateY(-5px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+
+
+/* ===== ANIMATIONS ===== */
+
+@keyframes santaFly {
+  from { left: -300px; }
+  to { left: 110%; }
+}
+
+@keyframes wave {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(4deg); }
+  100% { transform: rotate(0deg); }
+}
+
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px gold; }
+  to { text-shadow: 0 0 30px white; }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* ===== SKY, MOON, STARS ===== */
+
+
+/* ===== MOON ===== */
+#moon {
+  position: fixed;
+  top: 20px;
+  right: 30px;
+  width: 50px;
+  filter:
+    drop-shadow(0 0 15px rgba(255, 235, 160, 0.9))
+    drop-shadow(0 0 35px rgba(255, 215, 120, 0.8))
+    drop-shadow(0 0 60px rgba(255, 200, 80, 0.6));
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ====== STARS ========  */
+#sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+    background: linear-gradient(
+    to bottom,
+    #03213e 0%,   /* 👈 top light (sleigh visible) */
+    #023562 40%,
+    #011930 100%
+  );
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: twinkle infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+
+
+
+/* ===== IMAGE SNOWflakes ===== */
+#image-snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4; /* moon & stars se upar */
+}
+
+.image-snowflake {
+  position: absolute;
+  top: -30px;
+  width: 12px;   
+  height: 12px;  
+  background-image: url("../images/snowflake.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+
+  filter:
+    brightness(3)
+    invert(1)
+    drop-shadow(0 0 3px rgba(220, 240, 255, 0.9))
+    drop-shadow(0 0 6px rgba(180, 220, 255, 0.7))
+    drop-shadow(0 0 10px rgba(255, 255, 255, 0.6));
+
+  opacity: 0.85;
+  animation: snowFall linear forwards;
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translate(0, -40px) rotate(0deg);
+  }
+
+  25% {
+    transform: translate(12px, 25vh) rotate(90deg);
+  }
+
+  50% {
+    transform: translate(-12px, 55vh) rotate(180deg);
+  }
+
+  75% {
+    transform: translate(10px, 80vh) rotate(270deg);
+  }
+
+  100% {
+    transform: translate(-8px, 110vh) rotate(360deg);
+  }
+}
+
+
+/* ====== Snow GROUND ======  */
+#snow-ground {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 90px;
+  background: linear-gradient(
+    to top,
+    #ffffff,
+    #f6f9ff,
+    #e8f0ff
+  );
+  z-index: 2;
+  overflow: hidden;
+   filter: drop-shadow(0 -5px 12px rgba(255,255,255,0.3));
+  box-shadow: 0 -10px 25px rgba(255,255,255,0.4);
+}
+
+
+/* Wavy top layer */
+#snow-ground::before {
+  content: "";
+  position: absolute;
+  top: -30px;
+  left: 0;
+  width: 200%; /* 👈 important for smooth motion */
+  height: 60px;
+
+  background:
+    radial-gradient(circle at 10% 100%, #fff 42%, transparent 43%),
+    radial-gradient(circle at 30% 100%, #fff 48%, transparent 49%),
+    radial-gradient(circle at 50% 100%, #fff 44%, transparent 45%),
+    radial-gradient(circle at 70% 100%, #fff 50%, transparent 51%),
+    radial-gradient(circle at 90% 100%, #fff 42%, transparent 43%);
+
+  animation: snowWave 8s linear infinite;
+}
+
+@keyframes snowWave {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+
+/* ===== SPARKLES ===== */
+#sparkle-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9;
+}
+
+.sparkle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: gold;
+  border-radius: 50%;
+  animation: sparkle 1s ease-out forwards;
+}
+
+@keyframes sparkle {
+  to {
+    transform: scale(0) translate(var(--sx), var(--sy));
+    opacity: 0;
+  }
+}
+
+/* ===== GLOBE IMAGE BUTTON ===== */
+
+.globe-btn-wrapper {
+  position: fixed;
+  bottom: 2px;
+  right: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  z-index: 6;
+
+  padding: 10px;
+  border-radius: 16px;
+
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.globe-btn-wrapper:hover {
+  transform: translateY(-4px) scale(1.05);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Globe Image */
+.globe-btn-img {
+  width: 45px;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
+  transition: transform 0.4s ease;
+}
+
+.globe-btn-wrapper:hover .globe-btn-img {
+  transform: rotate(6deg);
+}
+
+/* Small Text */
+.globe-btn-text {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: rgba(0, 0, 0, 0.75);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* =====================================================
+   =============== RESPONSIVE ADDITIONS =================
+   =============== (DO NOT REMOVE) ======================
+   ===================================================== */
+
+/* 📱 Mobile Phones (max-width: 600px) */
+@media (max-width: 600px) {
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+    padding: 0 10px;
+  }
+
+  .magic-btn {
+    font-size: 1.1rem;
+    padding: 12px 28px;
+  }
+
+  .top-message {
+    font-size: 1rem;
+    padding: 0 10px;
+  }
+
+  .sleigh {
+    width: 180px;
+    top: 90px;
+  }
+
+  .snowman {
+    width: 140px;
+    left: 20px;
+    bottom: 70px;
+  }
+
+  .christmas-tree {
+    width: 200px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .gift {
+    width: 30px;
+  }
+
+  .gift.landed {
+    bottom: 80px;
+  }
+
+  #moon {
+    width: 36px;
+    top: 15px;
+    right: 15px;
+  }
+
+  .image-snowflake {
+    width: 9px;
+    height: 9px;
+  }
+
+  #snow-ground {
+    height: 70px;
+  }
+
+  .globe-btn-wrapper {
+    right: 15px;
+    bottom: 6px;
+    padding: 8px;
+  }
+
+  .globe-btn-img {
+    width: 36px;
+  }
+
+  .globe-btn-text {
+    font-size: 9px;
+  }
+}
+
+/* 📱 Tablets (601px – 768px) */
+@media (min-width: 601px) and (max-width: 768px) {
+
+  .title {
+    font-size: 2.4rem;
+  }
+
+  .magic-btn {
+    font-size: 1.2rem;
+    padding: 14px 34px;
+  }
+
+  .sleigh {
+    width: 220px;
+  }
+
+  .snowman {
+    width: 180px;
+    left: 60px;
+  }
+
+  .christmas-tree {
+    width: 240px;
+    left: 48%;
+  }
+
+  .gift {
+    width: 34px;
+  }
+
+  #moon {
+    width: 42px;
+  }
+
+  .image-snowflake {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+/* 💻 Small Laptops (769px – 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+
+  .title {
+    font-size: 2.7rem;
+  }
+
+  .sleigh {
+    width: 250px;
+  }
+
+  .snowman {
+    width: 200px;
+    left: 120px;
+  }
+
+  .christmas-tree {
+    width: 270px;
+  }
+
+  .gift {
+    width: 36px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    min-height: 100svh; /* stable mobile viewport */
+  }
+}
+
+@media (max-width: 768px) {
+  #snow-ground {
+    height: 70px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sleigh {
+    will-change: transform;
+  }
+}

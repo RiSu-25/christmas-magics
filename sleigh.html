@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Christmas Magic</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <!-- Sky with Moon -->
+    <div id="sky">
+      <img src="./images/moon.png" id="moon" alt="Moon" />
+    </div>
+
+    <!-- ❄️ IMAGE SNOW CONTAINER (NEW) -->
+    <div id="image-snow"></div>
+
+    <!-- ❄️ Snow on Ground -->
+    <div id="snow-ground"></div>
+
+    <div class="top-message">🎅 Click anywhere — Santa throws gifts! 🎁</div>
+
+    <div class="globe-btn-wrapper" onclick="window.location.href='globe.html'">
+      <img src="images/globe-icon.png" alt="Snow Globe" class="globe-btn-img" />
+      <span class="globe-btn-text">click me</span>
+    </div>
+
+    <img src="images/sleigh.png" class="sleigh" alt="Sleigh" />
+    <div id="hohoText">HO HO HO</div>
+
+    <img src="images/snowman.png" class="snowman" alt="Snowman" />
+    <img src="images/tree.png" class="christmas-tree" alt="Christmas Tree">
+
+    <div id="gift-container"></div>
+    <div id="sparkle-container"></div>
+
+    <audio id="popSound" src="sounds/pop.mp3"></audio>
+    <audio id="jingleSound" src="sounds/jingle.mp3" loop></audio>
+    <audio id="hohoSound" src="sounds/hoho.mp3"></audio>
+
+
+    <script src="js/sleigh.js"></script>
+  </body>
+</html>

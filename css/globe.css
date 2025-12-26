@@ -1,0 +1,188 @@
+/* ===== GLOBE.html ===== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  height: 100vh;
+ background: linear-gradient(#011526, #024384);
+  overflow: hidden;
+  color: white;
+}
+
+.top-message {
+  position: fixed;
+  top: 20px;
+  width: 100%;
+  text-align: center;
+  font-size: 1.3rem;
+  z-index: 5;
+  text-shadow: 0 0 10px white;
+}
+
+
+.globe-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.globe {
+  width: 450px;
+  cursor: pointer;
+  z-index: 3;
+  filter: drop-shadow(0 20px 30px rgba(0,0,0,0.4));
+}
+
+.globe-inside {
+  position: absolute;
+  bottom: 190px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px;
+  height: 180px;
+  z-index: 2;
+}
+
+.inside-scene {
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.globe-button {
+  position: fixed;
+  bottom: 30px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  z-index: 5;
+}  
+
+.globe-btn {
+  background: linear-gradient(135deg, #d32f2f, #fbc02d); /* red to gold gradient */
+  color: white;
+  font-size: 1.3rem;
+  font-weight: bold;
+  padding: 14px 35px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.globe-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.4);
+  background: linear-gradient(135deg, #fbc02d, #d32f2f); /* hover swap gold/red */
+}
+
+.globe-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ===== SUBTLE HOVER SHAKE (REALISTIC) ===== */
+
+.globe-wrapper {
+  transition: transform 0.3s ease;
+}
+
+/* Hover effect */
+.globe-wrapper:hover {
+  animation: globeWobble 0.6s ease-in-out;
+}
+
+/* Gentle wobble */
+@keyframes globeWobble {
+  0%   { transform: translate(-50%, -50%) rotate(0deg); }
+  25%  { transform: translate(-50%, -50%) rotate(0.8deg); }
+  50%  { transform: translate(-50%, -50%) rotate(-0.8deg); }
+  75%  { transform: translate(-50%, -50%) rotate(0.4deg); }
+  100% { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+
+/* =====================================================
+   ================ RESPONSIVE ONLY ====================
+   ===================================================== */
+
+/* 📱 Mobile (max-width: 600px) */
+@media (max-width: 600px) {
+
+  .top-message {
+    font-size: 1rem;
+    padding: 0 10px;
+  }
+
+  .globe {
+    width: 280px;
+  }
+
+  .globe-inside {
+    width: 200px;
+    height: 120px;
+    bottom: 120px;
+  }
+
+  .globe-btn {
+    font-size: 1rem;
+    padding: 12px 26px;
+  }
+}
+
+/* 📱📲 Small Tablets (600px – 768px) */
+@media (min-width: 601px) and (max-width: 768px) {
+
+  .globe {
+    width: 350px;
+  }
+
+  .globe-inside {
+    width: 250px;
+    height: 150px;
+    bottom: 150px;
+  }
+
+  .globe-btn {
+    font-size: 1.1rem;
+    padding: 13px 30px;
+  }
+}
+
+/* 💻 Tablets / Small Laptops (768px – 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+
+  .globe {
+    width: 400px;
+  }
+
+  .globe-inside {
+    width: 280px;
+    height: 165px;
+    bottom: 170px;
+  }
+}
+
+/* 🖥️ Large Screens (1440px+) */
+@media (min-width: 1440px) {
+
+  .globe {
+    width: 520px;
+  }
+
+  .globe-inside {
+    width: 360px;
+    height: 200px;
+    bottom: 220px;
+  }
+}

@@ -1,0 +1,275 @@
+/* ===== FINALE PAGE ===== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: radial-gradient(circle at top, #03396c, #011526);
+  overflow: hidden;
+  color: white;
+}
+
+/* ===== SNOW EFFECT ===== */
+.snow {
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 100px 80px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 200px 150px, #fff, transparent),
+    radial-gradient(2px 2px at 300px 50px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 400px 120px, #fff, transparent);
+  background-size: 500px 500px;
+  animation: snowFall 12s linear infinite;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+@keyframes snowFall {
+  0% { background-position: 0 -500px; }
+  100% { background-position: 0 500px; }
+}
+
+/* ===== CENTER CONTENT ===== */
+.finale-container {
+  position: relative;
+  z-index: 5;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* ===== TITLE ===== */
+.final-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 4.5rem;
+  margin-bottom: 15px;
+  letter-spacing: 2px;
+  text-shadow:
+    0 0 15px rgba(255,255,255,0.8),
+    0 0 35px rgba(255,200,150,0.8);
+  animation: glow 1.8s infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    text-shadow:
+      0 0 10px #fff,
+      0 0 20px #ffeb3b;
+  }
+  to {
+    text-shadow:
+      0 0 25px #fff,
+      0 0 45px #ff9800;
+  }
+}
+
+/* ===== SUBTITLE ===== */
+.final-subtitle {
+  font-family: "Changa One", sans-serif;
+  font-size: 2rem;
+  opacity: 0.95;
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+/* ===== RESTART BUTTON ===== */
+
+/* ===== GRADIENT MAGIC BUTTON ===== */
+
+.re-btn {
+  padding: 24px 78px;
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  border-radius: 70px;
+  border: none;
+  cursor: pointer;
+
+  /* Elegant festive gradient */
+  background: linear-gradient(135deg, #ff416c, #ffb347, #ffd194);
+  background-size: 200% 200%;
+  color: #3b0a12;
+
+  box-shadow:
+    0 18px 45px rgba(255, 80, 80, 0.55),
+    inset 0 -4px 8px rgba(255,255,255,0.6);
+
+  transition: all 0.35s ease;
+  position: relative;
+  overflow: hidden;
+
+  animation: gradientMove 5s ease infinite;
+}
+
+/* Moving gradient */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ✨ Shine effect */
+.re-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.7),
+    transparent
+  );
+  transform: skewX(-25deg);
+}
+
+.re-btn:hover::before {
+  animation: shine 1s ease;
+}
+
+@keyframes shine {
+  to { left: 140%; }
+}
+
+/* Hover */
+.re-btn:hover {
+  transform: scale(1.12);
+  box-shadow:
+    0 28px 60px rgba(255, 120, 0, 0.75),
+    inset 0 -4px 10px rgba(255,255,255,0.8);
+}
+
+/* Click */
+.re-btn:active {
+  transform: scale(0.98);
+  box-shadow:
+    0 12px 24px rgba(255, 120, 0, 0.4),
+    inset 0 4px 12px rgba(0,0,0,0.25);
+}
+
+
+/* ===== FIREWORKS ===== */
+#firework-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.firework {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle, #fff, gold);
+  border-radius: 50%;
+  animation: firework 1.2s ease-out forwards;
+}
+
+@keyframes firework {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0) translate(var(--fx), var(--fy));
+    opacity: 0;
+  }
+}
+
+
+
+/* ============================= */
+/* 📱 MOBILE & RESPONSIVE FIXES */
+/* ============================= */
+
+/* Small phones */
+@media (max-width: 480px) {
+
+  body {
+    height: auto;
+  }
+
+  .finale-container {
+    padding: 20px;
+  }
+
+  .final-title {
+    font-size: 2.8rem;
+    letter-spacing: 1px;
+  }
+
+  .final-subtitle {
+    font-size: 1.4rem;
+    line-height: 1.5;
+    max-width: 100%;
+    padding: 0 10px;
+  }
+
+  .re-btn {
+    padding: 18px 45px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+  }
+
+  .firework {
+    width: 4px;
+    height: 4px;
+  }
+}
+
+/* Medium phones & small tablets */
+@media (max-width: 768px) {
+
+  .final-title {
+    font-size: 3.3rem;
+  }
+
+  .final-subtitle {
+    font-size: 1.6rem;
+    max-width: 90%;
+  }
+
+  .re-btn {
+    padding: 20px 55px;
+    font-size: 1.2rem;
+  }
+}
+
+/* Tablets */
+@media (max-width: 1024px) {
+
+  .final-title {
+    font-size: 3.8rem;
+  }
+
+  .final-subtitle {
+    font-size: 1.8rem;
+  }
+}
+
+/* Ultra small height devices */
+@media (max-height: 600px) {
+
+  .finale-container {
+    justify-content: flex-start;
+    padding-top: 60px;
+  }
+
+  .final-title {
+    margin-bottom: 10px;
+  }
+
+  .final-subtitle {
+    margin-bottom: 25px;
+  }
+}
